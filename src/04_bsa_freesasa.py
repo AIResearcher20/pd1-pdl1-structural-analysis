@@ -67,7 +67,9 @@ def write_chain_pdb(cif, chain_id, out_path):
         model = models[i] if i < len(models) else "1"
         if model not in ("1", ".", "?"):
             continue
-        x, y, z = parse_float(xs[i]), parse_float(ys[i]), parse_float(zs[i])
+        x = parse_float(xs[i])
+        y = parse_float(ys[i])
+        z = parse_float(zs[i])
         if None in (x, y, z):
             continue
         atom_name = names[i]
@@ -76,9 +78,8 @@ def write_chain_pdb(cif, chain_id, out_path):
         res_name = resnames[i].rjust(3)
         seq = str(auth_seqs[i]).rjust(4)
         line = (
-            f"ATOM  {i+1:5d} {atom_name} {res_name} {chain_id}{seq}    "
-            f"{x:8.3f}{y:8.3f}{z:8.3f}  1.00  0.00          {elems[i]:>2s}\n"
-        )
+            "ATOM  {:5d} {} {} {}{}    {:8.3f}{:8.3f}{:8.3f}  1.00  0.00          {:>2s}\n"
+        ).format(i + 1, atom_name, res_name, chain_id, seq, x, y, z, elems[i])
         lines.append(line)
     lines.append("END\n")
     with open(out_path, "w") as f:
@@ -99,18 +100,18 @@ def main():
     })
 
     for pdb_id, chain_a, chain_b, label in PAIRS:
-        cif_path = DATA / f"{pdb_id}.cif"
+        cif_path = DATA / (pdb_id + ".cif")
         if not cif_path.exists():
-            print(f"ERROR: {cif_path} not found")
+            print("ERROR: {} not found".format(cif_path))
             sys.exit(1)
 
         cif = MMCIF2Dict(str(cif_path))
         out_dir = RESULTS / label
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        pdb_a = out_dir / f"chain_{chain_a}.pdb"
-        pdb_b = out_dir / f"chain_{chain_b}.pdb"
-        pdb_complex = out_dir / f"complex_{chain_a}{chain_b}.pdb"
+        pdb_a = out_dir / ("chain_{}.pdb".format(chain_a))
+        pdb_b = out_dir / ("chain_{}.pdb".format(chain_b))
+        pdb_complex = out_dir / ("complex_{}{}.pdb".format(chain_a, chain_b))
 
         write_chain_pdb(cif, chain_a, pdb_a)
         write_chain_pdb(cif, chain_b, pdb_b)
@@ -149,13 +150,14 @@ def main():
         }
 
         if bsa_total < 0:
-            print(f"WARNING: negative BSA in {label}: {bsa_total}")
+            print("WARNING: negative BSA in {}: {}".format(label, bsa_total))
 
         out_path = out_dir / "bsa.json"
         with open(out_path, "w") as f:
             json.dump(result, f, indent=2)
 
-        print(f"{label}: BSA_total={bsa_total:.1f} A^2, per_partner={bsa_per_partner:.1f} A^2")
+        print("{}: BSA_total={:.1f} A^2, per_partner={:.1f} A^2".format(
+            label, bsa_total, bsa_per_partner))
 
 
 if __name__ == "__main__":
