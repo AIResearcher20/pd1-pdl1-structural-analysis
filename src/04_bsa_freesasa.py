@@ -127,9 +127,8 @@ def main():
         sasa_b = calc_sasa(pdb_b, params)
         sasa_complex = calc_sasa(pdb_complex, params)
 
-        bsa_a = sasa_a - sasa_complex
-        bsa_b = sasa_b - sasa_complex
-        bsa_total = bsa_a + bsa_b
+        bsa_total = sasa_a + sasa_b - sasa_complex
+        bsa_per_partner = bsa_total / 2.0
 
         result = {
             "pdb_id": pdb_id,
@@ -138,25 +137,25 @@ def main():
             "sasa_chain_a": round(sasa_a, 2),
             "sasa_chain_b": round(sasa_b, 2),
             "sasa_complex": round(sasa_complex, 2),
-            "bsa_chain_a": round(bsa_a, 2),
-            "bsa_chain_b": round(bsa_b, 2),
             "bsa_total": round(bsa_total, 2),
+            "bsa_per_partner": round(bsa_per_partner, 2),
             "probe_radius": 1.4,
             "algorithm": "LeeRichards",
             "n_slices": 100,
             "protein_residues_only": True,
             "alt_loc_rule": "first_alt_or_blank",
             "model_rule": "model_1_only",
+            "bsa_formula": "SASA_A + SASA_B - SASA_complex",
         }
 
-        if bsa_a < 0 or bsa_b < 0 or bsa_total < 0:
-            print(f"WARNING: negative BSA in {label}: {result}")
+        if bsa_total < 0:
+            print(f"WARNING: negative BSA in {label}: {bsa_total}")
 
         out_path = out_dir / "bsa.json"
         with open(out_path, "w") as f:
             json.dump(result, f, indent=2)
 
-        print(f"{label}: BSA_A={bsa_a:.1f}, BSA_B={bsa_b:.1f}, total={bsa_total:.1f} A^2")
+        print(f"{label}: BSA_total={bsa_total:.1f} A^2, per_partner={bsa_per_partner:.1f} A^2")
 
 
 if __name__ == "__main__":
