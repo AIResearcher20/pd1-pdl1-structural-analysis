@@ -1,0 +1,67 @@
+name: PD-1/PD-L1 Structural Analysis
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install biopython==1.83 freesasa==2.2.1 numpy==1.26.4 scipy==1.13.0
+
+      - name: Fetch and validate PDB structures
+        run: python src/01_fetch_validate.py
+
+      - name: Interface contact analysis
+        run: python src/02_interface_contacts.py
+
+      - name: 5IUS inter-chain contact matrix
+        run: python src/03_contact_matrix_5ius.py
+
+      - name: Buried surface area with FreeSASA
+        run: python src/04_bsa_freesasa.py
+
+      - name: Salt bridge analysis
+        run: python src/05_salt_bridge.py
+
+      - name: Comparative report
+        run: python src/06_comparative_report.py
+
+      - name: Verify required outputs exist
+        run: |
+          test -f results/validation/validation_report.json || exit 1
+          test -f results/4zqk/interface_4.5.json || exit 1
+          test -f results/4zqk/bsa.json || exit 1
+          test -f results/4zqk/salt_bridges.json || exit 1
+          test -f results/5ius_AC/interface_4.5.json || exit 1
+          test -f results/5ius_AC/bsa.json || exit 1
+          test -f results/5ius_BD/interface_4.5.json || exit 1
+          test -f results/5ius_BD/bsa.json || exit 1
+          test -f results/5ius_contact_matrix/contact_matrix.json || exit 1
+          test -f results/comparative/comparative_report.json || exit 1
+          echo "All required outputs verified"
+
+      - name: Upload results as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pd1-pdl1-results-${{ github.run_number }}
+          path: |
+            results/
+            data/
+          retention-days: 30
+          if-no-files-found: error
