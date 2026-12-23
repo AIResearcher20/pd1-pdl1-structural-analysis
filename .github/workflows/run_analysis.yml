@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   analysis:
     runs-on: ubuntu-latest
@@ -21,7 +24,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install biopython==1.83 freesasa==2.2.1 numpy==1.26.4 scipy==1.13.0
+          pip install biopython==1.83 freesasa==2.2.1 numpy==1.26.4 scipy==1.13.0 matplotlib==3.8.4
 
       - name: Fetch and validate PDB structures
         run: python src/01_fetch_validate.py
@@ -41,6 +44,9 @@ jobs:
       - name: Comparative report
         run: python src/06_comparative_report.py
 
+      - name: Generate plots
+        run: python src/07_plots.py
+
       - name: Verify required outputs exist
         run: |
           test -f results/validation/validation_report.json || exit 1
@@ -49,10 +55,16 @@ jobs:
           test -f results/4zqk/salt_bridges.json || exit 1
           test -f results/5ius_AC/interface_4.5.json || exit 1
           test -f results/5ius_AC/bsa.json || exit 1
+          test -f results/5ius_AC/salt_bridges.json || exit 1
           test -f results/5ius_BD/interface_4.5.json || exit 1
           test -f results/5ius_BD/bsa.json || exit 1
+          test -f results/5ius_BD/salt_bridges.json || exit 1
           test -f results/5ius_contact_matrix/contact_matrix.json || exit 1
           test -f results/comparative/comparative_report.json || exit 1
+          test -f results/plots/bsa_comparison.png || exit 1
+          test -f results/plots/contact_matrix_5ius.png || exit 1
+          test -f results/plots/interface_residues.png || exit 1
+          test -f results/plots/salt_bridges.png || exit 1
           echo "All required outputs verified"
 
       - name: Upload results as artifact
@@ -65,3 +77,35 @@ jobs:
             data/
           retention-days: 30
           if-no-files-found: error
+
+      - name: Commit summary results
+        if: success()
+        run: |
+          mkdir -p results_summary/4zqk
+          mkdir -p results_summary/5ius_AC
+          mkdir -p results_summary/5ius_BD
+          mkdir -p results_summary/plots
+          cp results/comparative/comparative_report.json results_summary/
+          cp results/5ius_contact_matrix/contact_matrix.json results_summary/
+          cp results/4zqk/interface_4.5.json results_summary/4zqk/
+          cp results/4zqk/bsa.json results_summary/4zqk/
+          cp results/4zqk/salt_bridges.json results_summary/4zqk/
+          cp results/5ius_AC/interface_4.5.json results_summary/5ius_AC/
+          cp results/5ius_AC/bsa.json results_summary/5ius_AC/
+          cp results/5ius_AC/salt_bridges.json results_summary/5ius_AC/
+          cp results/5ius_BD/interface_4.5.json results_summary/5ius_BD/
+          cp results/5ius_BD/bsa.json results_summary/5ius_BD/
+          cp results/5ius_BD/salt_bridges.json results_summary/5ius_BD/
+          cp results/plots/bsa_comparison.png results_summary/plots/
+          cp results/plots/contact_matrix_5ius.png results_summary/plots/
+          cp results/plots/interface_residues.png results_summary/plots/
+          cp results/plots/salt_bridges.png results_summary/plots/
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results_summary/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Archive structural analysis results [skip ci]"
+            git push
+          fi
