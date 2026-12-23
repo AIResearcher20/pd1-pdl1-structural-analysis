@@ -1,0 +1,58 @@
+{
+  "pdb_id": "5ius",
+  "chain_a": "A",
+  "chain_b": "C",
+  "cutoff_angstrom": 4.0,
+  "definition": "side-chain oxygen of Asp/Glu within cutoff of side-chain nitrogen of Arg/Lys or His",
+  "arg_lys_asp_glu_count": 3,
+  "his_asp_glu_count": 1,
+  "arg_lys_asp_glu": [
+    {
+      "acid_chain": "A",
+      "acid_res": "70",
+      "acid_res_name": "GLU",
+      "acid_atom": "OE1",
+      "base_chain": "C",
+      "base_res": "125",
+      "base_res_name": "ARG",
+      "base_atom": "NH1",
+      "distance": 3.144
+    },
+    {
+      "acid_chain": "A",
+      "acid_res": "70",
+      "acid_res_name": "GLU",
+      "acid_atom": "OE2",
+      "base_chain": "C",
+      "base_res": "125",
+      "base_res_name": "ARG",
+      "base_atom": "NH1",
+      "distance": 2.87
+    },
+    {
+      "acid_chain": "A",
+      "acid_res": "70",
+      "acid_res_name": "GLU",
+      "acid_atom": "OE2",
+      "base_chain": "C",
+      "base_res": "125",
+      "base_res_name": "ARG",
+      "base_atom": "NH2",
+      "distance": 2.861
+    }
+  ],
+  "his_asp_glu": [
+    {
+      "acid_chain": "C",
+      "acid_res": "122",
+      "acid_res_name": "ASP",
+      "acid_atom": "OD1",
+      "base_chain": "A",
+      "base_res": "68",
+      "base_res_name": "HIS",
+      "base_atom": "NE2",
+      "distance": 2.88
+    }
+  ],
+  "interpretation_limit": "His-Asp/Glu contacts are protonation-dependent and not reported as confirmed salt bridges"
+}

@@ -1,0 +1,17 @@
+{
+  "pdb_id": "5ius",
+  "chain_a": "B",
+  "chain_b": "D",
+  "sasa_chain_a": 6774.75,
+  "sasa_chain_b": 13119.54,
+  "sasa_complex": 18221.13,
+  "bsa_total": 1673.16,
+  "bsa_per_partner": 836.58,
+  "probe_radius": 1.4,
+  "algorithm": "LeeRichards",
+  "n_slices": 100,
+  "protein_residues_only": true,
+  "alt_loc_rule": "first_alt_or_blank",
+  "model_rule": "model_1_only",
+  "bsa_formula": "SASA_A + SASA_B - SASA_complex"
+}

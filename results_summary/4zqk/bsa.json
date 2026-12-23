@@ -1,0 +1,17 @@
+{
+  "pdb_id": "4zqk",
+  "chain_a": "A",
+  "chain_b": "B",
+  "sasa_chain_a": 6164.91,
+  "sasa_chain_b": 5974.24,
+  "sasa_complex": 10568.31,
+  "bsa_total": 1570.85,
+  "bsa_per_partner": 785.42,
+  "probe_radius": 1.4,
+  "algorithm": "LeeRichards",
+  "n_slices": 100,
+  "protein_residues_only": true,
+  "alt_loc_rule": "first_alt_or_blank",
+  "model_rule": "model_1_only",
+  "bsa_formula": "SASA_A + SASA_B - SASA_complex"
+}

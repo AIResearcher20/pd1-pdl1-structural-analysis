@@ -1,0 +1,58 @@
+{
+  "A-C": {
+    "4.0": {
+      "atom_contact_pairs": 100,
+      "residue_pair_count": 33
+    },
+    "4.5": {
+      "atom_contact_pairs": 199,
+      "residue_pair_count": 47
+    },
+    "5.0": {
+      "atom_contact_pairs": 370,
+      "residue_pair_count": 54
+    }
+  },
+  "A-D": {
+    "4.0": {
+      "atom_contact_pairs": 0,
+      "residue_pair_count": 0
+    },
+    "4.5": {
+      "atom_contact_pairs": 1,
+      "residue_pair_count": 1
+    },
+    "5.0": {
+      "atom_contact_pairs": 2,
+      "residue_pair_count": 2
+    }
+  },
+  "B-C": {
+    "4.0": {
+      "atom_contact_pairs": 0,
+      "residue_pair_count": 0
+    },
+    "4.5": {
+      "atom_contact_pairs": 0,
+      "residue_pair_count": 0
+    },
+    "5.0": {
+      "atom_contact_pairs": 0,
+      "residue_pair_count": 0
+    }
+  },
+  "B-D": {
+    "4.0": {
+      "atom_contact_pairs": 91,
+      "residue_pair_count": 31
+    },
+    "4.5": {
+      "atom_contact_pairs": 188,
+      "residue_pair_count": 40
+    },
+    "5.0": {
+      "atom_contact_pairs": 347,
+      "residue_pair_count": 54
+    }
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "cutoff": 4.5,
+  "atom_contact_pairs": 188,
+  "residue_pair_count": 40,
+  "interface_residues_a": [
+    {
+      "res_seq": "64",
+      "res_name": "HIS",
+      "contacts": 13
+    },
+    {
+      "res_seq": "66",
+      "res_name": "VAL",
+      "contacts": 7
+    },
+    {
+      "res_seq": "68",
+      "res_name": "HIS",
+      "contacts": 26
+    },
+    {
+      "res_seq": "70",
+      "res_name": "GLU",
+      "contacts": 11
+    },
+    {
+      "res_seq": "73",
+      "res_name": "SER",
+      "contacts": 1
+    },
+    {
+      "res_seq": "74",
+      "res_name": "GLY",
+      "contacts": 5
+    },
+    {
+      "res_seq": "76",
+      "res_name": "THR",
+      "contacts": 10
+    },
+    {
+      "res_seq": "78",
+      "res_name": "THR",
+      "contacts": 20
+    },
+    {
+      "res_seq": "79",
+      "res_name": "LEU",
+      "contacts": 1
+    },
+    {
+      "res_seq": "81",
+      "res_name": "ALA",
+      "contacts": 1
+    },
+    {
+      "res_seq": "85",
+      "res_name": "ASP",
+      "contacts": 1
+    },
+    {
+      "res_seq": "90",
+      "res_name": "GLY",
+      "contacts": 4
+    },
+    {
+      "res_seq": "91",
+      "res_name": "GLN",
+      "contacts": 7
+    },
+    {
+      "res_seq": "124",
+      "res_name": "GLY",
+      "contacts": 4
+    },
+    {
+      "res_seq": "126",
+      "res_name": "ILE",
+      "contacts": 15
+    },
+    {
+      "res_seq": "128",
+      "res_name": "LEU",
+      "contacts": 6
+    },
+    {
+      "res_seq": "132",
+      "res_name": "ILE",
+      "contacts": 21
+    },
+    {
+      "res_seq": "134",
+      "res_name": "ILE",
+      "contacts": 22
+    },
+    {
+      "res_seq": "136",
+      "res_name": "GLU",
+      "contacts": 12
+    },
+    {
+      "res_seq": "139",
+      "res_name": "ARG",
+      "contacts": 1
+    }
+  ],
+  "interface_residues_b": [
+    {
+      "res_seq": "18",
+      "res_name": "ALA",
+      "contacts": 13
+    },
+    {
+      "res_seq": "19",
+      "res_name": "PHE",
+      "contacts": 1
+    },
+    {
+      "res_seq": "20",
+      "res_name": "THR",
+      "contacts": 7
+    },
+    {
+      "res_seq": "26",
+      "res_name": "ASP",
+      "contacts": 6
+    },
+    {
+      "res_seq": "54",
+      "res_name": "ILE",
+      "contacts": 3
+    },
+    {
+      "res_seq": "56",
+      "res_name": "TYR",
+      "contacts": 13
+    },
+    {
+      "res_seq": "58",
+      "res_name": "GLU",
+      "contacts": 4
+    },
+    {
+      "res_seq": "66",
+      "res_name": "GLN",
+      "contacts": 8
+    },
+    {
+      "res_seq": "113",
+      "res_name": "ARG",
+      "contacts": 9
+    },
+    {
+      "res_seq": "115",
+      "res_name": "MET",
+      "contacts": 9
+    },
+    {
+      "res_seq": "117",
+      "res_name": "SER",
+      "contacts": 3
+    },
+    {
+      "res_seq": "119",
+      "res_name": "GLY",
+      "contacts": 1
+    },
+    {
+      "res_seq": "120",
+      "res_name": "GLY",
+      "contacts": 3
+    },
+    {
+      "res_seq": "121",
+      "res_name": "ALA",
+      "contacts": 12
+    },
+    {
+      "res_seq": "122",
+      "res_name": "ASP",
+      "contacts": 22
+    },
+    {
+      "res_seq": "123",
+      "res_name": "TYR",
+      "contacts": 45
+    },
+    {
+      "res_seq": "124",
+      "res_name": "LYS",
+      "contacts": 16
+    },
+    {
+      "res_seq": "125",
+      "res_name": "ARG",
+      "contacts": 13
+    }
+  ],
+  "residue_pair_min_distances": [
+    {
+      "res_a": "124",
+      "res_a_name": "GLY",
+      "res_b": "123",
+      "res_b_name": "TYR",
+      "min_distance": 3.78,
+      "atom_contacts": 4
+    },
+    {
+      "res_a": "126",
+      "res_a_name": "ILE",
+      "res_b": "115",
+      "res_b_name": "MET",
+      "min_distance": 3.646,
+      "atom_contacts": 6
+    },
+    {
+      "res_a": "126",
+      "res_a_name": "ILE",
+      "res_b": "121",
+      "res_b_name": "ALA",
+      "min_distance": 3.901,
+      "atom_contacts": 3
+    },
+    {
+      "res_a": "126",
+      "res_a_name": "ILE",
+      "res_b": "122",
+      "res_b_name": "ASP",
+      "min_distance": 3.879,
+      "atom_contacts": 4
+    },
+    {
+      "res_a": "126",
+      "res_a_name": "ILE",
+      "res_b": "123",
+      "res_b_name": "TYR",
+      "min_distance": 4.192,
+      "atom_contacts": 2
+    },
+    {
+      "res_a": "128",
+      "res_a_name": "LEU",
+      "res_b": "115",
+      "res_b_name": "MET",
+      "min_distance": 3.744,
+      "atom_contacts": 2
+    },
+    {
+      "res_a": "128",
+      "res_a_name": "LEU",
+      "res_b": "117",
+      "res_b_name": "SER",
+      "min_distance": 3.619,
+      "atom_contacts": 2
+    },
+    {
+      "res_a": "128",
+      "res_a_name": "LEU",
+      "res_b": "54",
+      "res_b_name": "ILE",
+      "min_distance": 4.081,
+      "atom_contacts": 2
+    },
+    {
+      "res_a": "132",
+      "res_a_name": "ILE",
+      "res_b": "115",
+      "res_b_name": "MET",
+      "min_distance": 3.69,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "132",
+      "res_a_name": "ILE",
+      "res_b": "54",
+      "res_b_name": "ILE",
+      "min_distance": 3.658,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "132",
+      "res_a_name": "ILE",
+      "res_b": "56",
+      "res_b_name": "TYR",
+      "min_distance": 3.616,
+      "atom_contacts": 11
+    },
+    {
+      "res_a": "132",
+      "res_a_name": "ILE",
+      "res_b": "66",
+      "res_b_name": "GLN",
+      "min_distance": 3.386,
+      "atom_contacts": 8
+    },
+    {
+      "res_a": "134",
+      "res_a_name": "ILE",
+      "res_b": "113",
+      "res_b_name": "ARG",
+      "min_distance": 3.629,
+      "atom_contacts": 9
+    },
+    {
+      "res_a": "134",
+      "res_a_name": "ILE",
+      "res_b": "123",
+      "res_b_name": "TYR",
+      "min_distance": 3.346,
+      "atom_contacts": 7
+    },
+    {
+      "res_a": "134",
+      "res_a_name": "ILE",
+      "res_b": "56",
+      "res_b_name": "TYR",
+      "min_distance": 3.959,
+      "atom_contacts": 2
+    },
+    {
+      "res_a": "134",
+      "res_a_name": "ILE",
+      "res_b": "58",
+      "res_b_name": "GLU",
+      "min_distance": 3.451,
+      "atom_contacts": 4
+    },
+    {
+      "res_a": "136",
+      "res_a_name": "GLU",
+      "res_b": "123",
+      "res_b_name": "TYR",
+      "min_distance": 2.539,
+      "atom_contacts": 12
+    },
+    {
+      "res_a": "139",
+      "res_a_name": "ARG",
+      "res_b": "125",
+      "res_b_name": "ARG",
+      "min_distance": 4.339,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "64",
+      "res_a_name": "HIS",
+      "res_b": "117",
+      "res_b_name": "SER",
+      "min_distance": 4.481,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "64",
+      "res_a_name": "HIS",
+      "res_b": "120",
+      "res_b_name": "GLY",
+      "min_distance": 4.202,
+      "atom_contacts": 3
+    },
+    {
+      "res_a": "64",
+      "res_a_name": "HIS",
+      "res_b": "121",
+      "res_b_name": "ALA",
+      "min_distance": 3.486,
+      "atom_contacts": 9
+    },
+    {
+      "res_a": "66",
+      "res_a_name": "VAL",
+      "res_b": "122",
+      "res_b_name": "ASP",
+      "min_distance": 3.365,
+      "atom_contacts": 4
+    },
+    {
+      "res_a": "66",
+      "res_a_name": "VAL",
+      "res_b": "123",
+      "res_b_name": "TYR",
+      "min_distance": 3.453,
+      "atom_contacts": 3
+    },
+    {
+      "res_a": "68",
+      "res_a_name": "HIS",
+      "res_b": "122",
+      "res_b_name": "ASP",
+      "min_distance": 2.672,
+      "atom_contacts": 6
+    },
+    {
+      "res_a": "68",
+      "res_a_name": "HIS",
+      "res_b": "123",
+      "res_b_name": "TYR",
+      "min_distance": 2.931,
+      "atom_contacts": 17
+    },
+    {
+      "res_a": "68",
+      "res_a_name": "HIS",
+      "res_b": "124",
+      "res_b_name": "LYS",
+      "min_distance": 3.777,
+      "atom_contacts": 3
+    },
+    {
+      "res_a": "70",
+      "res_a_name": "GLU",
+      "res_b": "125",
+      "res_b_name": "ARG",
+      "min_distance": 3.281,
+      "atom_contacts": 11
+    },
+    {
+      "res_a": "73",
+      "res_a_name": "SER",
+      "res_b": "26",
+      "res_b_name": "ASP",
+      "min_distance": 4.097,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "74",
+      "res_a_name": "GLY",
+      "res_b": "26",
+      "res_b_name": "ASP",
+      "min_distance": 3.824,
+      "atom_contacts": 5
+    },
+    {
+      "res_a": "76",
+      "res_a_name": "THR",
+      "res_b": "124",
+      "res_b_name": "LYS",
+      "min_distance": 3.138,
+      "atom_contacts": 9
+    },
+    {
+      "res_a": "76",
+      "res_a_name": "THR",
+      "res_b": "125",
+      "res_b_name": "ARG",
+      "min_distance": 3.902,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "78",
+      "res_a_name": "THR",
+      "res_b": "122",
+      "res_b_name": "ASP",
+      "min_distance": 2.817,
+      "atom_contacts": 8
+    },
+    {
+      "res_a": "78",
+      "res_a_name": "THR",
+      "res_b": "124",
+      "res_b_name": "LYS",
+      "min_distance": 2.559,
+      "atom_contacts": 4
+    },
+    {
+      "res_a": "78",
+      "res_a_name": "THR",
+      "res_b": "19",
+      "res_b_name": "PHE",
+      "min_distance": 4.457,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "78",
+      "res_a_name": "THR",
+      "res_b": "20",
+      "res_b_name": "THR",
+      "min_distance": 3.606,
+      "atom_contacts": 7
+    },
+    {
+      "res_a": "79",
+      "res_a_name": "LEU",
+      "res_b": "18",
+      "res_b_name": "ALA",
+      "min_distance": 4.46,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "81",
+      "res_a_name": "ALA",
+      "res_b": "18",
+      "res_b_name": "ALA",
+      "min_distance": 4.325,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "85",
+      "res_a_name": "ASP",
+      "res_b": "119",
+      "res_b_name": "GLY",
+      "min_distance": 3.919,
+      "atom_contacts": 1
+    },
+    {
+      "res_a": "90",
+      "res_a_name": "GLY",
+      "res_b": "18",
+      "res_b_name": "ALA",
+      "min_distance": 3.171,
+      "atom_contacts": 4
+    },
+    {
+      "res_a": "91",
+      "res_a_name": "GLN",
+      "res_b": "18",
+      "res_b_name": "ALA",
+      "min_distance": 2.89,
+      "atom_contacts": 7
+    }
+  ],
+  "chain_a": "B",
+  "chain_b": "D",
+  "pdb_id": "5ius",
+  "atom_set": "heavy_atoms_only",
+  "alt_loc_rule": "first_alt_or_blank",
+  "model_rule": "model_1_only"
+}
