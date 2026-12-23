@@ -1,0 +1,15 @@
+name: pd1-pdl1-structural-analysis
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - biopython==1.85
+      - numpy==2.2.3
+      - scipy==1.15.2
+      - freesasa==2.2.1
+      - pandas==2.2.3
+      - pytest==8.3.5
