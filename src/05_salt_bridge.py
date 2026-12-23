@@ -66,7 +66,9 @@ def load_sidechain_atoms(cif, chain_id):
         model = models[i] if i < len(models) else "1"
         if model not in ("1", ".", "?"):
             continue
-        x, y, z = parse_float(xs[i]), parse_float(ys[i]), parse_float(zs[i])
+        x = parse_float(xs[i])
+        y = parse_float(ys[i])
+        z = parse_float(zs[i])
         if None in (x, y, z):
             continue
         atoms.append({
@@ -78,7 +80,7 @@ def load_sidechain_atoms(cif, chain_id):
     return atoms
 
 
-def find_salt_bridges(atoms_a, atoms_b):
+def find_salt_bridges(atoms_a, atoms_b, chain_a, chain_b):
     acidic_a = [a for a in atoms_a if a["res_name"] in ACIDIC
                 and a["atom_name"] in ACIDIC[a["res_name"]]]
     basic_a = [a for a in atoms_a if a["res_name"] in BASIC_ARG_LYS
@@ -95,7 +97,7 @@ def find_salt_bridges(atoms_a, atoms_b):
 
     results = {"arg_lys_asp_glu": [], "his_asp_glu": []}
 
-    def match(acid_list, base_list, category, label_a, label_b):
+    def match(acid_list, base_list, category, acid_chain, base_chain):
         if not acid_list or not base_list:
             return
         ca = np.array([x["xyz"] for x in acid_list])
@@ -107,37 +109,37 @@ def find_salt_bridges(atoms_a, atoms_b):
             for j in js:
                 d = float(np.linalg.norm(ca[i] - cb[j]))
                 results[category].append({
-                    "acid_chain": label_a,
+                    "acid_chain": acid_chain,
                     "acid_res": acid_list[i]["res_seq"],
                     "acid_res_name": acid_list[i]["res_name"],
                     "acid_atom": acid_list[i]["atom_name"],
-                    "base_chain": label_b,
+                    "base_chain": base_chain,
                     "base_res": base_list[j]["res_seq"],
                     "base_res_name": base_list[j]["res_name"],
                     "base_atom": base_list[j]["atom_name"],
                     "distance": round(d, 3),
                 })
 
-    match(acidic_a, basic_b, "arg_lys_asp_glu", "A", "B")
-    match(acidic_b, basic_a, "arg_lys_asp_glu", "B", "A")
-    match(acidic_a, his_b, "his_asp_glu", "A", "B")
-    match(acidic_b, his_a, "his_asp_glu", "B", "A")
+    match(acidic_a, basic_b, "arg_lys_asp_glu", chain_a, chain_b)
+    match(acidic_b, basic_a, "arg_lys_asp_glu", chain_b, chain_a)
+    match(acidic_a, his_b, "his_asp_glu", chain_a, chain_b)
+    match(acidic_b, his_a, "his_asp_glu", chain_b, chain_a)
 
     return results
 
 
 def main():
     for pdb_id, chain_a, chain_b, label in PAIRS:
-        cif_path = DATA / f"{pdb_id}.cif"
+        cif_path = DATA / (pdb_id + ".cif")
         if not cif_path.exists():
-            print(f"ERROR: {cif_path} not found")
+            print("ERROR: {} not found".format(cif_path))
             sys.exit(1)
 
         cif = MMCIF2Dict(str(cif_path))
         atoms_a = load_sidechain_atoms(cif, chain_a)
         atoms_b = load_sidechain_atoms(cif, chain_b)
 
-        bridges = find_salt_bridges(atoms_a, atoms_b)
+        bridges = find_salt_bridges(atoms_a, atoms_b, chain_a, chain_b)
 
         out_dir = RESULTS / label
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -159,8 +161,8 @@ def main():
         with open(out_path, "w") as f:
             json.dump(result, f, indent=2)
 
-        print(f"{label}: Arg/Lys-Asp/Glu={len(bridges['arg_lys_asp_glu'])}, "
-              f"His-Asp/Glu={len(bridges['his_asp_glu'])}")
+        print("{}: Arg/Lys-Asp/Glu={}, His-Asp/Glu={}".format(
+            label, len(bridges["arg_lys_asp_glu"]), len(bridges["his_asp_glu"])))
 
 
 if __name__ == "__main__":
