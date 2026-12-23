@@ -9,7 +9,7 @@ RESULTS = ROOT / "results"
 
 def load(path):
     if not path.exists():
-        print(f"ERROR: {path} not found")
+        print("ERROR: {} not found".format(path))
         sys.exit(1)
     with open(path) as f:
         return json.load(f)
@@ -17,7 +17,7 @@ def load(path):
 
 def interface_residue_set(data, chain_key):
     key = "interface_residues_a" if chain_key == "a" else "interface_residues_b"
-    return {r["res_seq"] for r in data[key]}
+    return set(r["res_seq"] for r in data[key])
 
 
 def main():
@@ -31,7 +31,7 @@ def main():
         interfaces[label] = {}
         for cutoff in ("4.0", "4.5", "5.0"):
             interfaces[label][cutoff] = load(
-                RESULTS / label / f"interface_{cutoff}.json"
+                RESULTS / label / ("interface_{}.json".format(cutoff))
             )
 
     bsa = {}
@@ -82,17 +82,21 @@ def main():
     with open(out_path, "w") as f:
         json.dump(report, f, indent=2)
 
-    print(f"Wrote {out_path}")
+    print("Wrote {}".format(out_path))
 
-    print("\nBSA summary:")
+    print("")
+    print("BSA summary:")
     for label in bsa:
         b = bsa[label]
-        print(f"  {label}: BSA_A={b['bsa_chain_a']}, BSA_B={b['bsa_chain_b']}, total={b['bsa_total']}")
+        print("  {}: BSA_total={}, per_partner={}".format(
+            label, b["bsa_total"], b["bsa_per_partner"]))
 
-    print("\n5IUS contact matrix (4.5 A):")
+    print("")
+    print("5IUS contact matrix (4.5 A):")
     for pair in matrix:
         v = matrix[pair]["4.5"]
-        print(f"  {pair}: {v['atom_contact_pairs']} atom pairs, {v['residue_pair_count']} residue pairs")
+        print("  {}: {} atom pairs, {} residue pairs".format(
+            pair, v["atom_contact_pairs"], v["residue_pair_count"]))
 
 
 if __name__ == "__main__":
